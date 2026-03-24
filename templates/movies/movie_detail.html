@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ movie.name }}</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body{
+            margin:0;
+            background: linear-gradient(to right,#020617,#0f172a);
+            color:white;
+            font-family:sans-serif;
+        }
+
+        .container{
+            width:90%;
+            max-width:1200px;
+            margin:auto;
+            margin-top:40px;
+            animation:fadeIn 1s ease-in;
+        }
+
+        .card{
+            display:flex;
+            flex-wrap:wrap;
+            gap:30px;
+            background:#020617;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 0 40px rgba(0,0,0,0.7);
+            transform:scale(.95);
+            animation:zoomIn .6s forwards;
+        }
+
+        .poster{
+            flex:1 1 300px;
+            text-align:center;
+        }
+
+        .poster img{
+            width:100%;
+            max-width:320px;
+            border-radius:15px;
+        }
+
+        .info{
+            flex:2 1 400px;
+        }
+
+        h1{
+            margin-top:0;
+        }
+
+        video{
+            width:100%;
+            margin-top:20px;
+            border-radius:10px;
+        }
+
+        .theater{
+            margin-top:12px;
+            padding:12px;
+            background:#0f172a;
+            border-radius:10px;
+            transition:.3s;
+        }
+
+        .theater:hover{
+            transform:scale(1.02);
+            background:#1e293b;
+        }
+
+        /* 📱 Mobile */
+        @media(max-width:768px){
+
+            .card{
+                flex-direction:column;
+                text-align:center;
+            }
+
+            .info{
+                text-align:left;
+            }
+
+            h1{
+                font-size:24px;
+            }
+        }
+
+        /* 💻 Large screen */
+        @media(min-width:1400px){
+            .container{
+                margin-top:60px;
+            }
+
+            h1{
+                font-size:40px;
+            }
+        }
+
+        @keyframes fadeIn{
+            from{opacity:0}
+            to{opacity:1}
+        }
+
+        @keyframes zoomIn{
+            to{transform:scale(1)}
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <!-- 🎬 Poster -->
+        <div class="poster">
+            <img src="{{ movie.image.url }}" alt="{{ movie.name }}">
+        </div>
+
+        <!-- ℹ️ Info -->
+        <div class="info">
+
+            <h1>{{ movie.name }}</h1>
+
+            <p>⭐ {{ movie.rating }}</p>
+            <p><b>Cast:</b> {{ movie.cast }}</p>
+            <p><b>Genre:</b> {{ movie.genre }}</p>
+            <p><b>Language:</b> {{ movie.language }}</p>
+
+            <p>{{ movie.description }}</p>
+
+            {% if movie.trailer %}
+                <h2>🎬 Trailer</h2>
+                <video controls>
+                    <source src="{{ movie.trailer.url }}" type="video/mp4">
+                </video>
+            {% endif %}
+
+            <h2>🎟 Show Timings</h2>
+
+            {% for theater in theaters %}
+                <div class="theater">
+                    {{ theater.name }} — {{ theater.time }}
+                </div>
+            {% empty %}
+                <p>No shows available</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

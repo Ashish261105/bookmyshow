@@ -1,0 +1,26 @@
+{% extends "users/basic.html" %}
+{% block content %}
+
+<div class="container mt-5 text-center">
+
+<h2>🎟 Movie Ticket</h2>
+
+<div class="card p-4 shadow mx-auto" style="max-width:500px">
+
+<h4>{{ booking.movie.name }}</h4>
+
+<p><strong>Ticket ID:</strong> {{ ticket.ticket_id }}</p>
+<p><strong>User:</strong> {{ booking.user.username }}</p>
+<p><strong>Theater:</strong> {{ booking.theater.name }}</p>
+<p><strong>Show Time:</strong> {{ booking.theater.time }}</p>
+<p><strong>Seat:</strong> {{ booking.seat.seat_number }}</p>
+<p><strong>Booked At:</strong> {{ booking.booked_at }}</p>
+
+<button onclick="window.print()" class="btn btn-success">
+Print Ticket
+</button>
+
+</div>
+</div>
+
+{% endblock %}
